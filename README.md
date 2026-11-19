@@ -52,7 +52,7 @@ MusicBuddyShared/   Shared class library (models and DTOs)
 MusicBuddyAndroid/  Sideloadable Android Auto client (.NET for Android + Media3)
 ```
 
-**Stack:** ASP.NET Core 10.0, SQLite via Entity Framework Core, Bootstrap 5, htmx, jQuery. Optional: .NET for Android + AndroidX Media3.
+**Stack:** ASP.NET Core 11.0, SQLite via Entity Framework Core, Bootstrap 5, htmx, jQuery. Optional: .NET for Android + AndroidX Media3.
 
 **Data flow:**
 
