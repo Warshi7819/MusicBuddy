@@ -79,7 +79,7 @@
             buttons = '<button type="button" class="btn btn-sm btn-primary radio-add-btn"><i class="bi bi-plus-lg me-1"></i>Add</button>';
         }
 
-        return '<div class="col-6 col-md-4 col-lg-3">' +
+        return '<div class="radio-col">' +
             '<div class="card radio-card h-100" data-stream-url="' + escapeHtml(station.streamUrl) + '">' +
             thumbHtml(station.faviconUrl, station.name) +
             '<div class="card-body p-2">' +

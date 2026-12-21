@@ -536,6 +536,28 @@ button.accept-policy {
   box-shadow: 0 0 0 2px var(--bs-primary) !important;
 }
 
+/* Station cards at ~80% of their former size: 5 per row on lg+ (was 4),
+   4 per row on md (was 3), 2 per row on phones (unchanged). */
+#radio-mine-grid > .radio-col,
+#radio-browse-grid > .radio-col {
+  flex: 0 0 auto;
+  width: 50%;
+}
+
+@media (min-width: 768px) {
+  #radio-mine-grid > .radio-col,
+  #radio-browse-grid > .radio-col {
+    width: 25%;
+  }
+}
+
+@media (min-width: 992px) {
+  #radio-mine-grid > .radio-col,
+  #radio-browse-grid > .radio-col {
+    width: 20%;
+  }
+}
+
 .radio-thumb {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -559,7 +581,7 @@ button.accept-policy {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.25rem;
+  font-size: 1.8rem;
   font-weight: 600;
   color: var(--bs-secondary-color);
 }

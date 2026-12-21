@@ -83,7 +83,9 @@ var radioPlayer = (function () {
         toggle: function () {
             if (!current) return;
             if (audio.paused) {
-                if (audio.src) audio.play().catch(function () {});
+                // Re-route through play(): stop() clears audio.src, so a bare
+                // audio.play() would silently do nothing after a stop.
+                radioPlayer.play(current);
             } else {
                 audio.pause();
             }
