@@ -134,7 +134,10 @@
 @section Scripts {
     @if (Model.FileType == "sid")
     {
-        <script src="~/lib/jsSID.js"></script>
+        <script src="~/lib/websid/scriptprocessor_player.min.js"></script>
+        <script>window.WASM_SEARCH_PATH = '/lib/websid/';</script>
+        <script src="~/lib/websid/backend_websid.js"></script>
+        <script src="~/js/websid-preview.js" asp-append-version="true"></script>
     }
     <script src="~/js/resume-cookie.js" asp-append-version="true"></script>
     <script src="~/js/playlist-manager.js" asp-append-version="true"></script>

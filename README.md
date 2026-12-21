@@ -8,7 +8,7 @@ MusicBuddy is a self-hosted, multi-user music player and library manager for you
   <tr>
     <td align="center" width="50%">
       <img src="ScreenShots/MP3 Player Page.png" alt="MP3 Player" /><br/>
-      <b>MP3 Player</b> — Browser-based playback with album art, VU meters, and SID engine selection
+      <b>MP3 Player</b> — Browser-based playback with album art and VU meters
     </td>
     <td align="center" width="50%">
       <img src="ScreenShots/Album Player.png" alt="Album Player" /><br/>
@@ -29,7 +29,7 @@ MusicBuddy is a self-hosted, multi-user music player and library manager for you
 
 ## Features
 
-- **MP3 & SID Player** — Browser-based playback with gapless transitions. Two SID engines (jsSID and WebSid) with SID chip model selection and subtune support.
+- **MP3 & SID Player** — Browser-based playback with gapless transitions. SID playback powered by WebSid with SID chip model selection and subtune support.
 - **VU Meters** — Canvas-based visual VU meters with 8 selectable styles!
 - **Album Catalog** — Scans your MP3 root directory to build a browsable artist/album hierarchy with album art thumbnails and metadata. Includes an "Uncatalogued" section for loose files.
 - **Album Player** — Dedicated album playback page with inline track list, gapless playback, and random play modes (by song, artist, or genre). Play one album at the time or rediscover your music using the random feature!
@@ -85,7 +85,6 @@ Acknowledgements for open-source projects and services used in MusicBuddy.
 |---------|-------------|---------|
 | [Gapless-5](https://github.com/regosen/Gapless-5) | Gapless JavaScript audio player using HTML5 and WebAudio | MIT |
 | [WebSid](https://github.com/wothke/websid) | Cycle-accurate C64 SID chip emulator compiled to WebAssembly | CC BY-NC-SA 4.0 |
-| [jsSID](https://github.com/og2t/jsSID) | JavaScript SID chip emulator using Web Audio API (v0.9.1 by Hermit) | WTFPL |
 | [html5-qrcode](https://github.com/mebjas/html5-qrcode) | Cross-platform QR/barcode scanning library | Apache-2.0 |
 | [iTunes Search API](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/Searching.html) | Album artwork and metadata lookup by barcode | Free (Apple) |
 | [Discogs API](https://www.discogs.com/developers/) | Crowdsourced music database for barcode lookup fallback | Requires access token |

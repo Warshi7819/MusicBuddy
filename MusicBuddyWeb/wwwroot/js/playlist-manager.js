@@ -114,8 +114,8 @@
                 updateTransportUI();
             }).catch(function () {});
         } else if (fileType === 'sid') {
-            if (typeof playSID === 'function') {
-                playSID(path, 0);
+            if (typeof websidPreview !== 'undefined') {
+                websidPreview.play(path, 0);
                 playing = true;
                 updateTransportUI();
             }
@@ -127,6 +127,8 @@
             audio.pause();
             audio.currentTime = 0;
             audio.src = '';
+        } else if (fileType === 'sid') {
+            if (typeof websidPreview !== 'undefined') websidPreview.stop();
         }
         playing = false;
         updateTransportUI();
@@ -143,10 +145,9 @@
                 audio.play().then(function () { playing = true; }).catch(function () {});
             }
         } else if (fileType === 'sid') {
-            // SID emulation doesn't expose pause — just toggle the flag for UI
-            if (typeof SIDplayer !== 'undefined' && SIDplayer.pause) {
-                if (playing) { SIDplayer.pause(); playing = false; }
-                else { SIDplayer.playcont(); playing = true; }
+            if (typeof websidPreview !== 'undefined') {
+                if (playing) { websidPreview.pause(); playing = false; }
+                else { websidPreview.resume(); playing = true; }
             }
         }
         updateTransportUI();
@@ -182,6 +183,15 @@
     audio.addEventListener('pause', function () {
         if (!audio.ended) { playing = false; updateTransportUI(); }
     });
+
+    // SID preview events (webSID preview player)
+    if (typeof websidPreview !== 'undefined') {
+        websidPreview.setOnEnded(function () {
+            playing = false;
+            updateTransportUI();
+            playNext();
+        });
+    }
 
     // Periodic UI update for transport
     var transportTimer = setInterval(updateTransportUI, 250);
