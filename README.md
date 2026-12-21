@@ -30,6 +30,7 @@ MusicBuddy is a self-hosted, multi-user music player and library manager for you
 ## Features
 
 - **MP3 & SID Player** — Browser-based playback with gapless transitions. SID playback powered by WebSid with SID chip model selection and subtune support.
+- **Radio** — Stream internet radio with station thumbnails and a custom favorites list (add/edit/delete). Browse thousands of stations from [radio-browser.info](https://www.radio-browser.info/) by country, tag, and popularity.
 - **VU Meters** — Canvas-based visual VU meters with 8 selectable styles!
 - **Album Catalog** — Scans your MP3 root directory to build a browsable artist/album hierarchy with album art thumbnails and metadata. Includes an "Uncatalogued" section for loose files.
 - **Album Player** — Dedicated album playback page with inline track list, gapless playback, and random play modes (by song, artist, or genre). Play one album at the time or rediscover your music using the random feature!

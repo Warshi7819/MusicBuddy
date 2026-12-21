@@ -14,6 +14,7 @@ public class MusicBuddyDbContext : DbContext
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<ArtistArtPreference> ArtistArtPreferences => Set<ArtistArtPreference>();
     public DbSet<TrackMetadata> TrackMetadata => Set<TrackMetadata>();
+    public DbSet<RadioStation> RadioStations => Set<RadioStation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -39,5 +40,8 @@ public class MusicBuddyDbContext : DbContext
         modelBuilder.Entity<TrackMetadata>()
             .HasIndex(t => t.FilePath)
             .IsUnique();
+
+        modelBuilder.Entity<RadioStation>()
+            .HasIndex(r => new { r.UserId, r.SortOrder });
     }
 }
