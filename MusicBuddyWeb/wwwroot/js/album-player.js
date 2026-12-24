@@ -520,25 +520,6 @@ var albumPlayer = (function () {
     };
 })();
 
-function setArtistArt(btn) {
-    var artistPath = btn.dataset.artistPath;
-    var albumPath = btn.dataset.albumPath;
-    fetch('/api/artistart?artistPath=' + encodeURIComponent(artistPath) +
-          '&albumPath=' + encodeURIComponent(albumPath), { method: 'PUT' })
-        .then(function (res) {
-            if (!res.ok) throw new Error('Save failed');
-            document.querySelectorAll('.album-art-btn[data-action="set-artist-art"]').forEach(function (b) {
-                if (b.dataset.artistPath === artistPath) {
-                    b.className = 'btn btn-outline-secondary btn-sm mt-2 album-art-btn';
-                    b.innerHTML = '<i class="bi bi-image me-1"></i><span>Use as artist image</span>';
-                }
-            });
-            btn.className = 'btn btn-success btn-sm mt-2 album-art-btn';
-            btn.innerHTML = '<i class="bi bi-check me-1"></i><span>Selected</span>';
-        })
-        .catch(function () {});
-}
-
 (function () {
     function getRandomLabel(params) {
         if (!params) return 'Random';
