@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.StaticFiles;
+using MusicBuddyShared;
 using MusicBuddyShared.Dtos;
 using MusicBuddyWeb;
 
@@ -56,7 +57,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-        options.ExpireTimeSpan = TimeSpan.FromHours(24);
+        options.ExpireTimeSpan = AuthenticationSettings.SessionLifetime;
+        options.SlidingExpiration = false;
         options.LoginPath = "/Login";
         options.AccessDeniedPath = "/AccessDenied";
     });
@@ -144,7 +146,8 @@ app.MapPost("/api/session", async (HttpContext context, IHttpClientFactory facto
 
     var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
     await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
-        new ClaimsPrincipal(identity));
+        new ClaimsPrincipal(identity),
+        AuthenticationSession.CreateProperties());
 
     return Results.Json(result);
 }).RequireRateLimiting("LoginPolicy");

@@ -45,8 +45,10 @@ public class ProfileModel : PageModel
             {
                 identity?.AddClaim(new Claim("Alias", alias));
             }
+            var authentication = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identity!));
+                new ClaimsPrincipal(identity!),
+                AuthenticationSession.CreateProperties(authentication.Properties?.ExpiresUtc));
 
             TempData["Success"] = "Alias updated";
         }

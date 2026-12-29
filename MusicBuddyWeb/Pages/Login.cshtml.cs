@@ -77,7 +77,8 @@ public class LoginModel : PageModel
 
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
-            new ClaimsPrincipal(identity));
+            new ClaimsPrincipal(identity),
+            AuthenticationSession.CreateProperties());
 
         return RedirectToPage("/Index");
     }

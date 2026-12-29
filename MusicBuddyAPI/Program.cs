@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MusicBuddyAPI.Data;
 using MusicBuddyAPI.Services;
+using MusicBuddyShared;
 using MusicBuddyShared.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -52,6 +53,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.Name = "MusicBuddyAuth";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = AuthenticationSettings.SessionLifetime;
+        options.SlidingExpiration = false;
     });
 builder.Services.AddAuthorization(options =>
 {
