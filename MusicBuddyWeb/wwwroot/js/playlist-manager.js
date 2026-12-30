@@ -26,6 +26,10 @@
 
     // --- Self-contained playback ---
     var audio = new Audio();
+    audio.volume = volumeSetting.getVolume();
+    volumeSetting.subscribe(function (value) {
+        audio.volume = value;
+    });
     var playing = false;
     var seekDragging = false;
 
@@ -108,6 +112,7 @@
         setPlayingRow(path);
 
         if (fileType === 'mp3') {
+            audio.volume = volumeSetting.getVolume();
             audio.src = path;
             audio.play().then(function () {
                 playing = true;

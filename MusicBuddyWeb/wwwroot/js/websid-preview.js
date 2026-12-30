@@ -10,6 +10,10 @@ var websidPreview = (function () {
     var currentPath = null;
     var onEndedCallbacks = [];
 
+    volumeSetting.subscribe(function (value) {
+        if (player) player.setVolume(value);
+    });
+
     function notifyEnded() {
         playing = false;
         for (var i = 0; i < onEndedCallbacks.length; i++) onEndedCallbacks[i]();
@@ -22,7 +26,7 @@ var websidPreview = (function () {
             ScriptNodePlayer.initialize(backend, notifyEnded, undefined, true).then(function () {
                 initialized = true;
                 player = ScriptNodePlayer.getInstance();
-                player.setVolume(0.8);
+                player.setVolume(volumeSetting.getVolume());
                 resolve();
             }, reject);
         });
@@ -39,6 +43,7 @@ var websidPreview = (function () {
             function () { notifyEnded(); },
             function () { notifyEnded(); }
         ).then(function () {
+            player.setVolume(volumeSetting.getVolume());
             player.resume();
             playing = true;
         }, function () {

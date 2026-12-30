@@ -444,8 +444,8 @@
             radioPlayer.toggle();
         });
         $('radio-stop').addEventListener('click', function () { radioPlayer.stop(); });
-        $('radio-volume').addEventListener('input', function () {
-            radioPlayer.setVolume(this.value / 100);
+        volumeSetting.bindSlider('radio-volume', function (value) {
+            radioPlayer.setVolume(value);
         });
         radioPlayer.setOnStateChanged(function () {
             syncPlayerUi();

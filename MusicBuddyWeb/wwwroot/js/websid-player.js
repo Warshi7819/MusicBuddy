@@ -56,6 +56,10 @@ var websidPlayer = (function () {
         backend.setSID6581(preferredModel === 6581 ? 1 : 0);
     }
 
+    function applySavedVolume() {
+        if (player) player.setVolume(volumeSetting.getVolume());
+    }
+
     function syncModelUI() {
         if (!backend) return;
         applyModel();
@@ -98,6 +102,7 @@ var websidPlayer = (function () {
             }, undefined, true).then(function () {
                 initialized = true;
                 player = ScriptNodePlayer.getInstance();
+                applySavedVolume();
                 resolve();
             });
         });
@@ -131,6 +136,7 @@ var websidPlayer = (function () {
                 function () { document.getElementById('websid-info').textContent = 'Error loading file'; },
                 function () {}
             ).then(function () {
+                applySavedVolume();
                 var info = player.getSongInfo();
                 document.getElementById('websid-title').textContent = info.songName || file.name;
                 document.getElementById('websid-author').textContent = info.songAuthor || '';
@@ -172,13 +178,12 @@ var websidPlayer = (function () {
                 if (!player || currentIndex < 0) return;
                 var info = player.getSongInfo();
                 var track = (info && typeof info.actualSubsong === 'number') ? info.actualSubsong : -1;
-                var vol = player.getVolume();
                 player.pause();
                 player.setVolume(0);
                 function stopAtStart() {
                     if (!player) return;
                     player.pause();
-                    player.setVolume(typeof vol === 'number' ? vol : 0.8);
+                    applySavedVolume();
                 }
                 ScriptNodePlayer.loadMusicFromURL(playlist[currentIndex].path,
                     { track: track, timeout: -1, traceSID: false },
@@ -204,8 +209,8 @@ var websidPlayer = (function () {
                 loadTrack(next);
             });
 
-            document.getElementById('websid-volume').addEventListener('input', function () {
-                if (player) player.setVolume(this.value / 100);
+            volumeSetting.bindSlider('websid-volume', function (value) {
+                if (player) player.setVolume(value);
             });
 
             document.getElementById('websid-sub-down').addEventListener('click', function () {
@@ -219,6 +224,7 @@ var websidPlayer = (function () {
                         function () {},
                         function () {}
                     ).then(function () {
+                        applySavedVolume();
                         var newInfo = player.getSongInfo();
                         updateSubtuneUI(newInfo);
                         syncModelUI();
@@ -239,6 +245,7 @@ var websidPlayer = (function () {
                         function () {},
                         function () {}
                     ).then(function () {
+                        applySavedVolume();
                         var newInfo = player.getSongInfo();
                         updateSubtuneUI(newInfo);
                         syncModelUI();
@@ -265,14 +272,13 @@ var websidPlayer = (function () {
                     function () {},
                     function () {}
                 ).then(function () {
+                    applySavedVolume();
                     var newInfo = player.getSongInfo();
                     updateSubtuneUI(newInfo);
                     syncModelUI();
                     showPlayState();
                 });
             });
-
-            document.getElementById('websid-volume').dispatchEvent(new Event('input'));
 
             var rmsData = new Float32Array(1024);
             function getRmsLevel() {

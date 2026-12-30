@@ -142,7 +142,7 @@ var mp3Player = (function () {
             splitter.connect(analyserL, 0);
             splitter.connect(analyserR, 1);
             volumeGain = audioCtx.createGain();
-            volumeGain.gain.value = 0.8;
+            volumeGain.gain.value = volumeSetting.getVolume();
             volumeGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
@@ -492,8 +492,8 @@ var mp3Player = (function () {
                 if (next >= playlist.length) next = 0;
                 loadTrack(next);
             });
-            document.getElementById('mp3-volume').addEventListener('input', function () {
-                if (volumeGain) volumeGain.gain.value = this.value / 100;
+            volumeSetting.bindSlider('mp3-volume', function (value) {
+                if (volumeGain) volumeGain.gain.value = value;
             });
             document.getElementById('mp3-seek-bar').addEventListener('click', function (e) {
                 var ts = sources[currentIndex];
@@ -502,8 +502,6 @@ var mp3Player = (function () {
                 var pct = (e.clientX - rect.left) / rect.width;
                 seekToPosition(ts, pct * ts.endpos, true);
             });
-
-            document.getElementById('mp3-volume').dispatchEvent(new Event('input'));
         },
 
         loadPlaylist: function (tracks) {

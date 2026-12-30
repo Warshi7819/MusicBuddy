@@ -16,6 +16,7 @@ var albumPlayer = (function () {
     var playing = false;
     var audioCtx = null;
     var volumeGain = null;
+    var unbindVolumeControl = null;
     var analyserL = null;
     var analyserR = null;
     var rmsDataL = null;
@@ -84,7 +85,7 @@ var albumPlayer = (function () {
             splitter.connect(analyserL, 0);
             splitter.connect(analyserR, 1);
             volumeGain = audioCtx.createGain();
-            volumeGain.gain.value = 0.8;
+            volumeGain.gain.value = volumeSetting.getVolume();
             volumeGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
@@ -374,11 +375,13 @@ var albumPlayer = (function () {
             if ((el = e.target.closest('#alb-seek-bar'))) { handleSeekClick(e, el); }
         });
 
-        document.addEventListener('input', function (e) {
-            if (e.target && e.target.id === 'alb-volume' && volumeGain) {
-                volumeGain.gain.value = e.target.value / 100;
-            }
-        }, true);
+    }
+
+    function clearVolumeControl() {
+        if (unbindVolumeControl) {
+            unbindVolumeControl();
+            unbindVolumeControl = null;
+        }
     }
 
     function setRandomIndicator(active, label) {
@@ -395,6 +398,7 @@ var albumPlayer = (function () {
 
     return {
         init: function (trackList) {
+            clearVolumeControl();
             tracks = trackList || [];
             currentIndex = -1;
             playing = false;
@@ -411,8 +415,9 @@ var albumPlayer = (function () {
             tickInterval = setInterval(tick, 16);
             startVu();
 
-            var volEl = document.getElementById('alb-volume');
-            if (volEl && volumeGain) volEl.value = Math.round(volumeGain.gain.value * 100);
+            unbindVolumeControl = volumeSetting.bindSlider('alb-volume', function (value) {
+                if (volumeGain) volumeGain.gain.value = value;
+            });
         },
 
         playTrack: function (index, isRandom) {
@@ -467,6 +472,7 @@ var albumPlayer = (function () {
         },
 
         destroy: function () {
+            clearVolumeControl();
             this.stop();
             tracks = [];
             sources = [];

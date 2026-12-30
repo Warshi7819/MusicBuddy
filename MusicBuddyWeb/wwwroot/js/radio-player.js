@@ -3,7 +3,7 @@
 var radioPlayer = (function () {
     var audio = new Audio();
     audio.preload = 'none';
-    audio.volume = 0.8;
+    audio.volume = volumeSetting.getVolume();
 
     var current = null;
     var statusText = '';
