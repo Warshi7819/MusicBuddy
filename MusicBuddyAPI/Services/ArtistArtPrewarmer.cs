@@ -70,7 +70,7 @@ public class ArtistArtPrewarmer
                 done++;
                 try
                 {
-                    var result = await _artExtractor.GetAsync(firstTrack, ct);
+                    var result = await _artExtractor.GetThumbnailAsync(firstTrack, AlbumArtExtractor.DefaultThumbnailSize, ct);
                     if (result is not null) withArt++;
                 }
                 catch (OperationCanceledException)

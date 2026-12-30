@@ -45,7 +45,7 @@ else
                             @if (album.FirstTrackPath is not null)
                             {
                                 <img class="album-art"
-                                     src="/api/albumart?path=@Uri.EscapeDataString(album.FirstTrackPath)"
+                                     src="/api/albumart?size=300&path=@Uri.EscapeDataString(album.FirstTrackPath)"
                                      loading="lazy"
                                      decoding="async"
                                      alt="@album.Name"

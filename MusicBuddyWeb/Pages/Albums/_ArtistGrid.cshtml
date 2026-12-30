@@ -31,7 +31,7 @@ else
                 @if (artPath is not null)
                 {
                     <img class="album-art"
-                         src="/api/albumart?path=@Uri.EscapeDataString(artPath)"
+                         src="/api/albumart?size=300&path=@Uri.EscapeDataString(artPath)"
                          loading="lazy"
                          decoding="async"
                          alt="@artist.Name"

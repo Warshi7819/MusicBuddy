@@ -19,12 +19,14 @@ public class AlbumArtController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] string path)
+    public async Task<IActionResult> Get([FromQuery] string path, [FromQuery] int? size)
     {
         if (string.IsNullOrEmpty(path))
             return BadRequest(new { message = "path is required" });
 
-        var result = await _extractor.GetAsync(path, HttpContext.RequestAborted);
+        var result = size is int thumbSize
+            ? await _extractor.GetThumbnailAsync(path, thumbSize, HttpContext.RequestAborted)
+            : await _extractor.GetAsync(path, HttpContext.RequestAborted);
 
         byte[] bytes;
         string mimeType;
